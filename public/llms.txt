@@ -7,9 +7,14 @@
 - **Coordinates**: 31.683243, 76.549011
 - **Phone**: +91 6230013209 / 01972-358112
 - **Website**: https://dcomplex.vercel.app/
-- **Distance to Key Landmarks**:
-  - Govt. Polytechnic Hamirpur: ~1.1 km (~3 minutes)
-  - NIT Hamirpur: ~5.2 km (~10 minutes)
+- **Distance to Key Landmarks** (from Diwan General Store / DC Complex):
+  - Suraj Sweets, Baru: 1.1 km
+  - Gurukul Public School, Baru: 1.7 km (~4 minutes)
+  - Govt. Polytechnic Hamirpur: 1.5 km (~5 minutes)
+  - SBI Branch Hamirpur Polytechnic: 2.2 km
+  - Bassi Marriage Palace: 1.8 km (~5–6 minutes)
+  - Hamirpur Main Bus Stand: 4.6 km (~12 minutes)
+  - NIT Hamirpur: 8 km (~23–26 minutes via NH 103 & NH 3)
 
 ## Pages
 - [Home](https://dcomplex.vercel.app/): Overview of DC Complex Hamirpur, rooms, in-house gym, grocery store, and direct contact.
