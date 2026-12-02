@@ -156,50 +156,50 @@
 </div>
 <div class="grid grid-cols-2 gap-2.5">
 <!-- Fresh Dairy -->
-<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2">
-<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">local_drink</span>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">local_drink</span>
 </div>
 <div>
 <h4 class="font-label-md text-label-md text-on-surface">Fresh Daily Dairy</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
-            Verka &amp; Amul pouch milk, curd, malai paneer, brown &amp; white breads.
+<p class="font-body-sm text-body-sm text-on-surface-variant text-justify mt-0.5">
+            Verka &amp; Amul milk, curd, malai paneer, brown and white breads.
           </p>
 </div>
 </div>
 <!-- Packaged Staples & Snacks -->
-<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2">
-<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">shopping_basket</span>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">shopping_basket</span>
 </div>
 <div>
 <h4 class="font-label-md text-label-md text-on-surface">Staples &amp; Snacks</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
-            Atta, Basmati rice, pulses, mustard oils, biscuits &amp; instant noodles.
+<p class="font-body-sm text-body-sm text-on-surface-variant text-justify mt-0.5">
+            Atta, Basmati rice, pulses, mustard oil, biscuits and noodles.
           </p>
 </div>
 </div>
 <!-- Toiletries & Cleaning -->
-<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2">
-<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">soap</span>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">soap</span>
 </div>
 <div>
 <h4 class="font-label-md text-label-md text-on-surface">Hygiene &amp; Care</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
-            Detergent powders, bath soaps, sanitizers, dental care, paper towels.
+<p class="font-body-sm text-body-sm text-on-surface-variant text-justify mt-0.5">
+            Detergent, bath soaps, hand sanitizers, dental care &amp; tissues.
           </p>
 </div>
 </div>
 <!-- Beverages & Quick Bites -->
-<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2">
-<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">water_bottle</span>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">water_bottle</span>
 </div>
 <div>
 <h4 class="font-label-md text-label-md text-on-surface">Chilled Drinks</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
-            Cold sodas, packaged juices, mineral water jars, and quick savory bites.
+<p class="font-body-sm text-body-sm text-on-surface-variant text-justify mt-0.5">
+            Cold sodas, packaged juices, mineral water jars &amp; quick bites.
           </p>
 </div>
 </div>
@@ -609,53 +609,6 @@ Done
 </div>
 </div>
 </div>
-<!-- VANILLA JAVASCRIPT MODAL HANDLERS -->
-<script>
-    function openModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function navigateToAppleMaps(e) {
-      if (e) e.preventDefault();
-      const isApple = /(Macintosh|MacIntel|iPad|iPhone|iPod)/i.test(navigator.userAgent) || 
-                      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (isApple) {
-        window.location.href = "maps://?daddr=31.683243,76.549011&q=DIWAN+GENERAL+STORE&dirflg=d";
-      } else {
-        window.open("https://maps.apple.com/?saddr=Current+Location&daddr=31.683243,76.549011&dirflg=d", "_blank");
-      }
-    }
-
-    // Dismiss modal on backdrop click
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', function(e) {
-        if (e.target === this) {
-          closeModal(this.id);
-        }
-      });
-    });
-
-    // Dismiss on Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(modal => {
-          closeModal(modal.id);
-        });
-      }
-    });
-  </script>
 
 <!-- MODAL: DIRECTIONS & NAVIGATION (DIWAN GENERAL STORE) -->
 <div class="modal-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all" id="modal-directions">

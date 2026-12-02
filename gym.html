@@ -647,53 +647,6 @@
 </div>
 </div>
 </div>
-<!-- VANILLA JAVASCRIPT MODAL HANDLERS -->
-<script>
-    function openModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function navigateToAppleMaps(e) {
-      if (e) e.preventDefault();
-      const isApple = /(Macintosh|MacIntel|iPad|iPhone|iPod)/i.test(navigator.userAgent) || 
-                      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (isApple) {
-        window.location.href = "maps://?daddr=31.683243,76.549011&q=DIWAN+GENERAL+STORE&dirflg=d";
-      } else {
-        window.open("https://maps.apple.com/?saddr=Current+Location&daddr=31.683243,76.549011&dirflg=d", "_blank");
-      }
-    }
-
-    // Dismiss modal on backdrop click
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', function(e) {
-        if (e.target === this) {
-          closeModal(this.id);
-        }
-      });
-    });
-
-    // Dismiss on Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(modal => {
-          closeModal(modal.id);
-        });
-      }
-    });
-  </script>
 
 <!-- MODAL: DIRECTIONS & NAVIGATION (DIWAN GENERAL STORE) -->
 <div class="modal-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all" id="modal-directions">
