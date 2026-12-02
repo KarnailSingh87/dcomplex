@@ -525,8 +525,14 @@ window.handleHeaderMapClick = handleHeaderMapClick;
 window.navigateTo = navigateTo;
 window.resolveRoute = resolveRoute;
 
+// Always start at top on page load / refresh across all pages
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
 // Initialize Router
 export function initRouter() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   currentRoute = getCurrentRoute();
 
   // Cache current loaded page directly from live DOM
