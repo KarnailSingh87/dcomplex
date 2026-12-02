@@ -1,0 +1,27 @@
+# DC Complex Hamirpur
+
+> Roadside residential apartment complex near Baru Chowk, Hamirpur, Himachal Pradesh (177001), offering furnished rooms, 1BHK and 2BHK flats with attached bathrooms and 24/7 water geysers, an in-house commercial gym (RFC - Royal Fitness Club), and a ground-floor convenience store (Diwan General Store) with zero brokerage.
+
+## Location & Contact
+- **Address**: Near Baru Chowk, Hamirpur - Darkoti Road, Hamirpur, Himachal Pradesh 177001, India
+- **Coordinates**: 31.683243, 76.549011
+- **Phone**: +91 6230013209 / 01972-358112
+- **Website**: https://dcomplex.vercel.app/
+- **Distance to Key Landmarks**:
+  - Govt. Polytechnic Hamirpur: ~1.1 km (~3 minutes)
+  - NIT Hamirpur: ~5.2 km (~10 minutes)
+
+## Pages
+- [Home](https://dcomplex.vercel.app/): Overview of DC Complex Hamirpur, rooms, in-house gym, grocery store, and direct contact.
+- [Rooms & Flats](https://dcomplex.vercel.app/rooms): Furnished single rooms with geysers, 1BHK, and 2BHK flats for students, bachelors, and families with zero brokerage.
+- [RFC Royal Fitness Club (Gym)](https://dcomplex.vercel.app/gym): Multi-floor commercial gym near Baru Chowk with treadmills, squat racks, hex dumbbells up to 35kg, daily passes (Rs. 50/day), and monthly memberships (Rs. 500/mo residents, Rs. 700/mo outsiders).
+- [Diwan General Store (Grocery)](https://dcomplex.vercel.app/grocery): Ground-floor convenience and daily grocery store open 7:00 AM - 8:00 PM.
+- [Nearby Colleges & Landmarks](https://dcomplex.vercel.app/nearby): Commute distances to Govt. Polytechnic Hamirpur, NIT Hamirpur, Baru Chowk, banks, and local landmarks.
+
+## Key Amenities
+- Furnished rooms with bed and study desk
+- Attached washrooms with 24/7 hot water geysers
+- High-speed JioFiber Wi-Fi & individual HPSEBL electricity submeters
+- In-house RFC Royal Fitness Club (6:00 AM - 9:00 AM & 5:00 PM - 9:00 PM)
+- Ground-floor Diwan General Store (7:00 AM - 8:00 PM)
+- Free two-wheeler & car parking, CCTV security, and zero brokerage
