@@ -47,7 +47,8 @@ const ROUTES = [
 // In-Memory Page Cache
 const pageCache = new Map();
 let currentRoute = null;
-let isNavigating = false;
+let latestNavId = 0;
+let activeTransition = null;
 
 // Resolve any path/URL to its matching route object
 export function resolveRoute(target) {
@@ -90,7 +91,7 @@ function extractModals(doc) {
   return modals;
 }
 
-// Preload images found in element
+// Preload & decode images found in element so there is zero paint flash on swap
 function preloadImages(rootEl) {
   if (!rootEl) return;
   const imgs = rootEl.querySelectorAll('img');
@@ -99,6 +100,9 @@ function preloadImages(rootEl) {
     if (src && !src.startsWith('data:')) {
       const preload = new Image();
       preload.src = src;
+      if (preload.decode) {
+        preload.decode().catch(() => {});
+      }
     }
   });
 }
@@ -109,7 +113,7 @@ async function fetchRoute(route) {
     return pageCache.get(route.file);
   }
   try {
-    const res = await fetch(route.file);
+    const res = await fetch(`/${route.file}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
     const parser = new DOMParser();
@@ -233,6 +237,9 @@ function syncModals(modals) {
 
 // Apply page data into current document
 function applyPageData(data, route) {
+  // Reset scroll before swapping content so the new view transition snapshot starts at top
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
   const main = document.querySelector('main');
   if (main && data) {
     main.innerHTML = data.mainHtml;
@@ -247,18 +254,14 @@ function applyPageData(data, route) {
     document.title = route.title;
   }
 
-  // Scroll to top instantly before rendering starts
-  window.scrollTo({ top: 0, behavior: 'instant' });
-
   // Merge any modals needed
   if (data && data.modals) {
     syncModals(data.modals);
   }
 }
 
-// Main Navigation Function (Apple Phone Speed & Transitions)
+// Main Navigation Function (Apple Phone Speed & Zero-Flicker Transitions)
 export async function navigateTo(target, options = {}) {
-  if (isNavigating) return;
   const targetRoute = typeof target === 'string' ? resolveRoute(target) : target;
   if (!targetRoute) return;
 
@@ -282,7 +285,13 @@ export async function navigateTo(target, options = {}) {
     return;
   }
 
-  isNavigating = true;
+  const navId = ++latestNavId;
+
+  // Cancel any in-flight view transition cleanly so rapid cross-page taps never stall or flicker
+  if (activeTransition && typeof activeTransition.skipTransition === 'function') {
+    try { activeTransition.skipTransition(); } catch (_) {}
+    activeTransition = null;
+  }
 
   // Determine animation direction
   let direction = options.direction;
@@ -309,12 +318,21 @@ export async function navigateTo(target, options = {}) {
     data = await fetchRoute(targetRoute);
   }
 
+  // Abort if a newer navigation superseded this one while fetching
+  if (navId !== latestNavId) return;
+
   // If fetch failed completely, fallback to native navigation
   if (!data) {
-    isNavigating = false;
-    window.location.href = targetRoute.file;
+    window.location.href = `/${targetRoute.file}`;
     return;
   }
+
+  // Update URL in browser history immediately so popstate/refresh stay accurate
+  if (options.pushState !== false) {
+    const newUrl = targetRoute.urls[0];
+    window.history.pushState({ routeId: targetRoute.id, file: targetRoute.file }, '', newUrl);
+  }
+  currentRoute = targetRoute;
 
   // Modern View Transitions API with CSS GPU acceleration
   if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -323,16 +341,31 @@ export async function navigateTo(target, options = {}) {
       const transition = document.startViewTransition(() => {
         applyPageData(data, targetRoute);
       });
+      activeTransition = transition;
       await transition.finished;
     } catch (_) {
       applyPageData(data, targetRoute);
     } finally {
-      document.documentElement.removeAttribute('data-transition-dir');
+      if (navId === latestNavId) {
+        activeTransition = null;
+        document.documentElement.removeAttribute('data-transition-dir');
+      }
     }
-  } else {
-    // Hardware accelerated CSS fallback for other browsers
+  } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Hardware accelerated CSS fallback for Firefox, iOS < 18, and WebViews
     const main = document.querySelector('main');
     if (main) {
+      const waitAnim = (el, ms) => new Promise(resolve => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; el.removeEventListener('animationend', finish); resolve(); } };
+        el.addEventListener('animationend', finish, { once: true });
+        setTimeout(finish, ms);
+      });
+
+      main.classList.remove(
+        'ios-exit-left', 'ios-enter-right', 'ios-exit-right', 'ios-enter-left',
+        'ios-exit-push', 'ios-enter-push', 'ios-exit-pop', 'ios-enter-pop'
+      );
       const exitClass = direction === 'forward' ? 'ios-exit-left' :
                         (direction === 'backward' ? 'ios-exit-right' :
                         (direction === 'push' ? 'ios-exit-push' : 'ios-exit-pop'));
@@ -341,25 +374,23 @@ export async function navigateTo(target, options = {}) {
                          (direction === 'push' ? 'ios-enter-push' : 'ios-enter-pop'));
 
       main.classList.add(exitClass);
-      await new Promise(r => setTimeout(r, 140));
+      await waitAnim(main, 210);
+      if (navId !== latestNavId) {
+        main.classList.remove(exitClass);
+        return;
+      }
       applyPageData(data, targetRoute);
       main.classList.remove(exitClass);
+      void main.offsetWidth;
       main.classList.add(enterClass);
-      await new Promise(r => setTimeout(r, 180));
+      await waitAnim(main, 270);
       main.classList.remove(enterClass);
     } else {
       applyPageData(data, targetRoute);
     }
+  } else {
+    applyPageData(data, targetRoute);
   }
-
-  // Update URL in browser history
-  if (options.pushState !== false) {
-    const newUrl = targetRoute.urls[0];
-    window.history.pushState({ routeId: targetRoute.id, file: targetRoute.file }, '', newUrl);
-  }
-
-  currentRoute = targetRoute;
-  isNavigating = false;
 }
 
 // Native iOS Edge Swipe Back Gesture
