@@ -488,3 +488,60 @@ html[data-transition-dir="pop"]::view-transition-new(app-main-content) {
 .text-justify-inter-word {
   text-align: justify;
 }
+
+/* Clickable Header Location Pin Radar Pulse (3-Ring Boom) */
+@keyframes location-radar {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  75% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes location-pin-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+.location-pin-pulse {
+  position: relative;
+}
+
+.location-pin-pulse::before,
+.location-pin-pulse::after,
+.location-pin-pulse .location-pin-ring {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-primary);
+  pointer-events: none;
+  animation: location-radar 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.location-pin-pulse::before {
+  animation-delay: 0s;
+}
+
+.location-pin-pulse::after {
+  animation-delay: 0.6s;
+}
+
+.location-pin-pulse .location-pin-ring {
+  animation-delay: 1.2s;
+}
+
+.location-pin-pulse .material-symbols-outlined {
+  animation: location-pin-bob 1.8s ease-in-out infinite;
+}
