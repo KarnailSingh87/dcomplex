@@ -37,27 +37,39 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "GroceryStore",
-  "@id": "https://dcomplex.vercel.app/grocery#store",
-  "name": "Diwan General Store",
-  "description": "In-house ground floor convenience and daily grocery store at DC Complex near Baru Chowk, Hamirpur offering fresh dairy, snacks, and household essentials.",
-  "url": "https://dcomplex.vercel.app/grocery",
-  "image": "https://dcomplex.vercel.app/images/grocery_store.jpg",
-  "telephone": "+916230013209",
-  "openingHours": "Mo-Su 07:00-20:00",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "DC Complex, Near Baru Chowk, Hamirpur - Darkoti Road",
-    "addressLocality": "Hamirpur",
-    "addressRegion": "Himachal Pradesh",
-    "postalCode": "177001",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 31.683243,
-    "longitude": 76.549011
-  }
+  "@graph": [
+    {
+      "@type": "GroceryStore",
+      "@id": "https://dcomplex.vercel.app/grocery#store",
+      "name": "Diwan General Store",
+      "description": "In-house ground floor convenience and daily grocery store at DC Complex near Baru Chowk, Hamirpur offering fresh dairy, snacks, and household essentials.",
+      "url": "https://dcomplex.vercel.app/grocery",
+      "image": "https://dcomplex.vercel.app/images/grocery_store.jpg",
+      "telephone": "+916230013209",
+      "openingHours": "Mo-Su 07:00-20:00",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "DC Complex, Near Baru Chowk, Hamirpur - Darkoti Road",
+        "addressLocality": "Hamirpur",
+        "addressRegion": "Himachal Pradesh",
+        "postalCode": "177001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.683243,
+        "longitude": 76.549011
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://dcomplex.vercel.app/grocery#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dcomplex.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Grocery Mart", "item": "https://dcomplex.vercel.app/grocery" }
+      ]
+    }
+  ]
 }
 </script>
 

@@ -1,0 +1,48 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["ApartmentComplex", "LodgingBusiness"],
+      "@id": "https://dcomplex.vercel.app/#complex",
+      "name": "DC Complex Hamirpur",
+      "alternateName": ["DC Rooms Hamirpur", "DC Complex Baru"],
+      "description": "Roadside residential apartment complex near Baru Chowk, Hamirpur offering furnished single rooms (INR 2,000/mo) and 2BHK flats (INR 5,500/mo), in-house RFC Royal Fitness Club gym, and ground-floor Diwan General Store with zero brokerage.",
+      "url": "https://dcomplex.vercel.app/",
+      "image": "https://dcomplex.vercel.app/images/dc_bedroom.jpg",
+      "telephone": ["+916230013209", "01972-358112"],
+      "priceRange": "INR 2000 - 5500",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Near Baru Chowk, Hamirpur - Darkoti Road",
+        "addressLocality": "Hamirpur",
+        "addressRegion": "Himachal Pradesh",
+        "postalCode": "177001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.683243,
+        "longitude": 76.549011
+      }
+    },
+    {
+      "@type": "ExerciseGym",
+      "@id": "https://dcomplex.vercel.app/gym#gym",
+      "name": "RFC - Royal Fitness Club Hamirpur",
+      "url": "https://dcomplex.vercel.app/gym",
+      "image": "https://dcomplex.vercel.app/images/gym_inside.jpg",
+      "telephone": "+916230013209",
+      "priceRange": "INR 50 - 700",
+      "openingHours": "Mo-Su 06:00-09:00, 17:00-21:00"
+    },
+    {
+      "@type": "GroceryStore",
+      "@id": "https://dcomplex.vercel.app/grocery#store",
+      "name": "Diwan General Store",
+      "url": "https://dcomplex.vercel.app/grocery",
+      "image": "https://dcomplex.vercel.app/images/grocery_store.jpg",
+      "telephone": "+916230013209",
+      "openingHours": "Mo-Su 07:00-20:00"
+    }
+  ]
+}
